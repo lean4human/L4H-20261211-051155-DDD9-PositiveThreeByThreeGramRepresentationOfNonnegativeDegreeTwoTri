@@ -24,6 +24,30 @@
           "value": "它提供输入同时归一化引理 (c3) 的正 Gram 矩阵，并确定了 Gram 记号约定；属于 Fejér–Riesz 型分解。\n\n证明用到该连续周期多项式最小值的存在性和倍角公式，归结为一个二阶 Hermite 矩阵的半正定性，该矩阵中一个参数不小于另两个参数平方和的平方根；并处理恒为零的多项式、有零点的多项式以及低次情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes $f\\equiv0$ ($Q=0$), polynomials with zeros (minimum $m=0$), and lower degree ones.",
+        "correspondence": {
+          "conclusion": "There is $Q\\ge0$ with $f=q_Q$ identically.",
+          "correspondence": "`vTheta θ = ![exp(-iθ), 1, exp(iθ)]` and `gramPoly Q θ = star v ⬝ᵥ (Q *ᵥ v)` are exactly the source's v(θ) and q_Q(θ) = v(θ)*Q v(θ). The statement assumes a real degree-at-most-two trigonometric polynomial f with f ≥ 0 everywhere and concludes that some Q ⪰ 0 gives f(θ) = q_Q(θ) for every θ (coerced into ℂ), which is Lemma 2 verbatim. No hypothesis is added or dropped. The zero polynomial and polynomials with zeros are covered.",
+          "definitions": "$v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for a complex $3\\times3$ matrix $Q$. A real trigonometric polynomial of degree at most two is $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients.",
+          "hypotheses": "$f$ is a real trigonometric polynomial of degree at most two and $f\\ge0$ on $\\mathbb R$.",
+          "reviewer": "site-review-kiEFAENoWYbGVO9P7GVoZcM1ytgyIB3eZAEUQ3gvLRI",
+          "scope": "Original curated target direct-4966a12da7fec7142a9e7584 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for $Q\\in M_3(\\mathbb C)$. If $f:\\mathbb R\\to\\mathbb R$ is a real trigonometric polynomial of degree at most two (i.e. $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients) and $f(\\theta)\\ge0$ for all $\\theta$, then there is a positive semidefinite $Q$ with $f(\\theta)=q_Q(\\theta)$ for all $\\theta$."
+        },
+        "dependencies": "Existence of a minimum of a continuous periodic function, the double-angle identities, and positivity of a $2\\times2$ Hermitian matrix with $a\\ge\\sqrt{b^2+c^2}$.",
+        "domains": "$f:\\mathbb R\\to\\mathbb R$; $Q\\in M_3(\\mathbb C)$; $\\theta\\in\\mathbb R$.",
+        "evidence": {
+          "audit_sha256": "3f4c68061d9c427631f7785a87ea7d9a2a93c8bf952dce28ffbf6e3136554b65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30a0e872fd7e275a8b1aff257e99848df1e622513a464f499cd4e248826c5817"
+        },
+        "nonvacuity": "Any constant $f=c\\ge0$, or $f=(1+\\cos2\\theta)/2$ used in Corollary 8, satisfies the hypotheses.",
+        "preparer": "site-publication-2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
+        "reviewer": "site-review-kiEFAENoWYbGVO9P7GVoZcM1ytgyIB3eZAEUQ3gvLRI",
+        "source_sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492",
+        "target_digest": "73d236776bb4d82fa3e841fb2156b7a19ba26b8487ec2b2748f67c5a98592331"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
         "sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73d236776bb4d82fa3e841fb2156b7a19ba26b8487ec2b2748f67c5a98592331"
     }
   }
