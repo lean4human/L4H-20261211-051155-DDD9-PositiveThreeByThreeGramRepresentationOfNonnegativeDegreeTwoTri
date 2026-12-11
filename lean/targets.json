@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-051155-DDD9-PositiveThreeByThreeGramRepresentationOfNonnegativeDegreeTwoTri",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for $Q\\in M_3(\\mathbb C)$. If $f:\\mathbb R\\to\\mathbb R$ is a real trigonometric polynomial of degree at most two (i.e. $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients) and $f(\\theta)\\ge0$ for all $\\theta$, then there is a positive semidefinite $Q$ with $f(\\theta)=q_Q(\\theta)$ for all $\\theta$.",
+          "title": "Positive three-by-three Gram representation of nonnegative degree-two trigonometric polynomials",
+          "value": "It supplies the positive Gram matrices that feed the simultaneous normalization (c3) and fixes the Gram convention. It is a Fejér–Riesz type factorization.\n\nThe proof uses the existence of a minimum of the continuous periodic polynomial and the double-angle identities. It reduces to the positivity of a two-by-two Hermitian matrix in which one parameter is at least the square root of the sum of the squares of the other two, and handles the cases of the identically zero polynomial, polynomials with zeros and lower-degree ones."
+        },
+        "zh": {
+          "statement": "设 $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$，并对 $Q\\in M_3(\\mathbb C)$ 令 $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$。若 $f:\\mathbb R\\to\\mathbb R$ 是次数至多为二的实三角多项式（即 $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$，系数为实数）且对所有 $\\theta$ 有 $f(\\theta)\\ge0$，则存在半正定矩阵 $Q$，使得对所有 $\\theta$ 有 $f(\\theta)=q_Q(\\theta)$。",
+          "title": "非负二次三角多项式的正三阶 Gram 表示",
+          "value": "它提供输入同时归一化引理 (c3) 的正 Gram 矩阵，并确定了 Gram 记号约定；属于 Fejér–Riesz 型分解。\n\n证明用到该连续周期多项式最小值的存在性和倍角公式，归结为一个二阶 Hermite 矩阵的半正定性，该矩阵中一个参数不小于另两个参数平方和的平方根；并处理恒为零的多项式、有零点的多项式以及低次情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 90–91, 86–87",
+        "path": "README.md",
+        "prior_credit": "Elementary proof by Haobo Ma and Wenlin Zhang. The statement is the degree-two case of the scalar factorization consequence in Lemma 9 of Aloy, Galley, Jones, Ludescher and Müller (2024).",
+        "revision": "2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
+        "sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492"
+      },
+      "state": "preparing",
+      "target_digest": "73d236776bb4d82fa3e841fb2156b7a19ba26b8487ec2b2748f67c5a98592331"
+    }
+  }
 }
