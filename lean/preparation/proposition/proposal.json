@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for $Q\\in M_3(\\mathbb C)$. If $f:\\mathbb R\\to\\mathbb R$ is a real trigonometric polynomial of degree at most two (i.e. $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients) and $f(\\theta)\\ge0$ for all $\\theta$, then there is a positive semidefinite $Q$ with $f(\\theta)=q_Q(\\theta)$ for all $\\theta$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen scoped ComplexOrder Matrix\n\n-- Source §1: a real trigonometric polynomial of degree at most two.\ndef TrigPolyDegTwo (f : ℝ → ℝ) : Prop :=\n  ∃ c0 c1 s1 c2 s2 : ℝ, ∀ θ : ℝ,\n    f θ = c0 + c1 * Real.cos θ + s1 * Real.sin θ\n      + c2 * Real.cos (2 * θ) + s2 * Real.sin (2 * θ)\n\n-- Source §2: v(θ) = (e^{-iθ}, 1, e^{iθ})^T.\nnoncomputable def vTheta (θ : ℝ) : Fin 3 → ℂ :=\n  ![Complex.exp (-(Complex.I * θ)), 1, Complex.exp (Complex.I * θ)]\n\n-- Source §2: q_Q(θ) = v(θ)^* Q v(θ).\nnoncomputable def gramPoly (Q : Matrix (Fin 3) (Fin 3) ℂ) (θ : ℝ) : ℂ :=\n  star (vTheta θ) ⬝ᵥ (Q *ᵥ vTheta θ)\n\n-- Lemma 2.\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℝ → ℝ, TrigPolyDegTwo f → (∀ θ, 0 ≤ f θ) →\n    ∃ Q : Matrix (Fin 3) (Fin 3) ℂ, Q.PosSemidef ∧\n      ∀ θ : ℝ, ((f θ : ℝ) : ℂ) = gramPoly Q θ\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
+  "reading": {
+    "en": {
+      "contribution": "The proof uses the existence of a minimum of the continuous periodic polynomial and the double-angle identities. It reduces to the positivity of a two-by-two Hermitian matrix in which one parameter is at least the square root of the sum of the squares of the other two, and handles the cases of the identically zero polynomial, polynomials with zeros and lower-degree ones.",
+      "credit": "Elementary proof by Haobo Ma and Wenlin Zhang. The statement is the degree-two case of the scalar factorization consequence in Lemma 9 of Aloy, Galley, Jones, Ludescher and Müller (2024).",
+      "motivation": "It supplies the positive Gram matrices that feed the simultaneous normalization (c3) and fixes the Gram convention. It is a Fejér–Riesz type factorization.",
+      "statement": "Let $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for $Q\\in M_3(\\mathbb C)$. If $f:\\mathbb R\\to\\mathbb R$ is a real trigonometric polynomial of degree at most two (i.e. $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients) and $f(\\theta)\\ge0$ for all $\\theta$, then there is a positive semidefinite $Q$ with $f(\\theta)=q_Q(\\theta)$ for all $\\theta$.",
+      "title": "Positive three-by-three Gram representation of nonnegative degree-two trigonometric polynomials"
+    },
+    "zh": {
+      "contribution": "证明用到该连续周期多项式最小值的存在性和倍角公式，归结为一个二阶 Hermite 矩阵的半正定性，该矩阵中一个参数不小于另两个参数平方和的平方根；并处理恒为零的多项式、有零点的多项式以及低次情形。",
+      "credit": "由 Haobo Ma 和 Wenlin Zhang 给出初等证明。该命题是 Aloy、Galley、Jones、Ludescher 和 Müller (2024) 引理 9 中标量分解推论的二次情形。",
+      "motivation": "它提供输入同时归一化引理 (c3) 的正 Gram 矩阵，并确定了 Gram 记号约定；属于 Fejér–Riesz 型分解。",
+      "statement": "设 $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$，并对 $Q\\in M_3(\\mathbb C)$ 令 $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$。若 $f:\\mathbb R\\to\\mathbb R$ 是次数至多为二的实三角多项式（即 $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$，系数为实数）且对所有 $\\theta$ 有 $f(\\theta)\\ge0$，则存在半正定矩阵 $Q$，使得对所有 $\\theta$ 有 $f(\\theta)=q_Q(\\theta)$。",
+      "title": "非负二次三角多项式的正三阶 Gram 表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-051155-DDD9-PositiveThreeByThreeGramRepresentationOfNonnegativeDegreeTwoTri",
+  "review_scope": {
+    "boundary_cases": "Includes $f\\equiv0$ ($Q=0$), polynomials with zeros (minimum $m=0$), and lower degree ones.",
+    "correspondence": {
+      "conclusion": "There is $Q\\ge0$ with $f=q_Q$ identically.",
+      "correspondence": "`vTheta θ = ![exp(-iθ), 1, exp(iθ)]` and `gramPoly Q θ = star v ⬝ᵥ (Q *ᵥ v)` are exactly the source's v(θ) and q_Q(θ) = v(θ)*Q v(θ). The statement assumes a real degree-at-most-two trigonometric polynomial f with f ≥ 0 everywhere and concludes that some Q ⪰ 0 gives f(θ) = q_Q(θ) for every θ (coerced into ℂ), which is Lemma 2 verbatim. No hypothesis is added or dropped. The zero polynomial and polynomials with zeros are covered.",
+      "definitions": "$v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for a complex $3\\times3$ matrix $Q$. A real trigonometric polynomial of degree at most two is $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients.",
+      "hypotheses": "$f$ is a real trigonometric polynomial of degree at most two and $f\\ge0$ on $\\mathbb R$.",
+      "reviewer": "site-review-kiEFAENoWYbGVO9P7GVoZcM1ytgyIB3eZAEUQ3gvLRI",
+      "scope": "Original curated target direct-4966a12da7fec7142a9e7584 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $v(\\theta)=(e^{-i\\theta},1,e^{i\\theta})^T$ and $q_Q(\\theta)=v(\\theta)^*Qv(\\theta)$ for $Q\\in M_3(\\mathbb C)$. If $f:\\mathbb R\\to\\mathbb R$ is a real trigonometric polynomial of degree at most two (i.e. $c_0+c_1\\cos\\theta+s_1\\sin\\theta+c_2\\cos2\\theta+s_2\\sin2\\theta$ with real coefficients) and $f(\\theta)\\ge0$ for all $\\theta$, then there is a positive semidefinite $Q$ with $f(\\theta)=q_Q(\\theta)$ for all $\\theta$."
+    },
+    "dependencies": "Existence of a minimum of a continuous periodic function, the double-angle identities, and positivity of a $2\\times2$ Hermitian matrix with $a\\ge\\sqrt{b^2+c^2}$.",
+    "domains": "$f:\\mathbb R\\to\\mathbb R$; $Q\\in M_3(\\mathbb C)$; $\\theta\\in\\mathbb R$.",
+    "nonvacuity": "Any constant $f=c\\ge0$, or $f=(1+\\cos2\\theta)/2$ used in Corollary 8, satisfies the hypotheses.",
+    "preparer": "site-publication-2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
+    "reviewer": "site-review-kiEFAENoWYbGVO9P7GVoZcM1ytgyIB3eZAEUQ3gvLRI",
+    "source_sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492",
+    "target_digest": "73d236776bb4d82fa3e841fb2156b7a19ba26b8487ec2b2748f67c5a98592331"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 90–91, 86–87",
+    "path": "README.md",
+    "prior_credit": "Elementary proof by Haobo Ma and Wenlin Zhang. The statement is the degree-two case of the scalar factorization consequence in Lemma 9 of Aloy, Galley, Jones, Ludescher and Müller (2024).",
+    "revision": "2e7452d598b1f8cd5ad62c8a3ca7b1284cb4fd59",
+    "sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492"
+  },
+  "source_digest": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492",
+  "sources": {
+    "README.md": {
+      "sha256": "39573a18bbab760bab208ee654157d391559444f4819cb99b16d2cde2a7ca492"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder Matrix\n\n-- Source §1: a real trigonometric polynomial of degree at most two.\ndef TrigPolyDegTwo (f : ℝ → ℝ) : Prop :=\n  ∃ c0 c1 s1 c2 s2 : ℝ, ∀ θ : ℝ,\n    f θ = c0 + c1 * Real.cos θ + s1 * Real.sin θ\n      + c2 * Real.cos (2 * θ) + s2 * Real.sin (2 * θ)\n\n-- Source §2: v(θ) = (e^{-iθ}, 1, e^{iθ})^T.\nnoncomputable def vTheta (θ : ℝ) : Fin 3 → ℂ :=\n  ![Complex.exp (-(Complex.I * θ)), 1, Complex.exp (Complex.I * θ)]\n\n-- Source §2: q_Q(θ) = v(θ)^* Q v(θ).\nnoncomputable def gramPoly (Q : Matrix (Fin 3) (Fin 3) ℂ) (θ : ℝ) : ℂ :=\n  star (vTheta θ) ⬝ᵥ (Q *ᵥ vTheta θ)\n\n-- Lemma 2.\ndef wishpool_target_prop : Prop :=\n  ∀ f : ℝ → ℝ, TrigPolyDegTwo f → (∀ θ, 0 ≤ f θ) →\n    ∃ Q : Matrix (Fin 3) (Fin 3) ℂ, Q.PosSemidef ∧\n      ∀ θ : ℝ, ((f θ : ℝ) : ℂ) = gramPoly Q θ\n",
+    "state": "preparing",
+    "target_digest": "73d236776bb4d82fa3e841fb2156b7a19ba26b8487ec2b2748f67c5a98592331"
+  },
+  "target_id": "proposition"
+}
